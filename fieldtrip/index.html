@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오디 · 현장체험학습 아이들 곁을 함께 확인해요</title>
+<meta name="description" content="아이 옷에 단 태그와 선생님 휴대폰으로, 누가 곁에 있고 누가 어디서 신호가 끊겼는지 바로 보여요. 서울대 재학생 4명이 만들고 있어요.">
+<meta name="theme-color" content="#f5f1fe">
+<link rel="icon" href="assets/odi-avatar.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@700&display=swap">
+<!--
+  현장체험학습 랜딩 (Figma 710:5072 "현장체험학습 랜딩 v2"를 코드로 옮김, 2026-12-07)
+  문구 수정: docs/19_지시서_랜딩2종_측정_1207.md 2장 F1~F11
+  측정: ../odi-track.js (맨 아래). 확인할 때 주소 뒤에 ?odi_debug=1
+-->
+<style>
+:root{
+  --bg-subtle:#f5f1fe; --brand:#6c4ad8; --brand-soft:#ede6fd; --ink:#2e2147; --sec:#7b7191; --ter:#9a91ad;
+  --lav200:#d9cdfb; --lav300:#c2aef7; --lav:#a68bf2; --border:#ece6f7; --muted:#f4f1f9;
+  --alert-bg:#ffe8f0; --alert:#f2545b; --danger:#c8323a; --warn-bg:#ffe89e; --warn-fg:#c2600a; --ok-bg:#c4edd2; --gold:#f8d484;
+  --e2:0 2px 4px rgba(46,33,71,.04),0 4px 12px rgba(46,33,71,.08);
+  --e3:0 4px 8px rgba(46,33,71,.06),0 12px 32px rgba(46,33,71,.14);
+  --pre:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --jua:"Jua","Pretendard Variable",sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#e9e3f6;color:var(--ink);font-family:var(--pre);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+p,h1,h2,h3{margin:0}
+img{display:block;max-width:none}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.page{max-width:430px;margin:0 auto;background:#fff;overflow-x:clip}
+
+/* 글자 (ODI DS) */
+.overline{font-weight:600;font-size:12px;line-height:1.4;letter-spacing:.5px;color:var(--brand)}
+.h2{font-family:var(--jua);font-weight:400;font-size:26px;line-height:1.35}
+.body-s{font-size:14px;line-height:1.55;letter-spacing:-.1px;color:var(--sec)}
+.center{text-align:center}
+
+/* 버튼 */
+.btn{display:flex;align-items:center;justify-content:center;width:100%;border:0;border-radius:999px;padding:0 20px;
+  font-family:var(--pre);font-weight:600;font-size:17px;line-height:1.4;letter-spacing:-.2px;text-decoration:none;cursor:pointer}
+.btn:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--lav);outline-offset:2px}
+.btn-primary{height:56px;background:var(--brand);color:#fff}
+.btn-secondary{height:52px;background:var(--bg-subtle);border:1px solid var(--lav);color:var(--brand)}
+.btn-white{height:56px;background:#fff;color:var(--brand)}
+.btn-outline-inv{height:52px;background:transparent;border:1.5px solid var(--lav300);color:#fff}
+.cta-stack{display:flex;flex-direction:column;gap:8px;width:100%}
+[data-src="fax"] .cta-stack .btn-consult{order:-1}
+/* 팩스로 온 원장님: 상담이 주 버튼 */
+[data-src="fax"] .hero .btn-consult{height:56px;background:var(--brand);border:0;color:#fff}
+[data-src="fax"] .hero .btn-eb{height:52px;background:var(--bg-subtle);border:1px solid var(--lav);color:var(--brand)}
+[data-src="fax"] .eb-card .btn-consult{height:56px;background:#fff;border:0;color:var(--brand)}
+[data-src="fax"] .eb-card .btn-eb{height:52px;background:transparent;border:1.5px solid var(--lav300);color:#fff}
+
+.sec{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding:64px 20px}
+.sec.centered{align-items:center}
+
+/* 01 Hero */
+.hero{background:var(--bg-subtle);display:flex;flex-direction:column;align-items:center;gap:20px;padding:32px 20px 0;overflow:hidden}
+.hero-text{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:16px;width:100%}
+.snu{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:#fff;border:1px solid var(--lav200)}
+.snu b{background:var(--brand);color:#fff;font-weight:500;font-size:11px;line-height:1.45;padding:3px 8px;border-radius:999px}
+.snu span{font-weight:600;font-size:13px;line-height:1.4;color:var(--brand)}
+.h1{font-family:var(--jua);font-weight:400;font-size:36px;line-height:1.3;letter-spacing:-.5px;text-align:center}
+.hero-visual{position:relative;height:400px;width:100%}
+.hero-backdrop{position:absolute;left:calc(50% + .5px);top:60px;width:300px;height:300px;transform:translateX(-50%)}
+.hero-backdrop img{width:100%;height:100%}
+.ph-hero{left:calc(50% + 30.5px);top:24px;width:236px;height:505px;border-radius:35px;background:var(--ink)}
+.ph-hero .screen{width:220px;height:489px;border-radius:28px}
+.hero-odi{position:absolute;left:calc(50% - 100.5px);top:230px;width:150px;height:150px;transform:translateX(-50%)}
+.hero-odi img,.fill img{width:100%;height:100%;object-fit:cover}
+.bubble{position:absolute;background:#fff;border-radius:16px;box-shadow:var(--e2);font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap}
+.hero .bubble{left:calc(50% - 87px);top:176px;transform:translateX(-50%);padding:10px 14px}
+
+/* 02 Team */
+.team{background:var(--ink);display:flex;flex-direction:column;align-items:center;gap:64px;padding:56px 20px}
+.team-top{display:flex;flex-direction:column;align-items:center;gap:20px;width:100%}
+.team .h2{color:#fff;text-align:center;width:100%}
+.team .body-s{color:var(--lav200);text-align:center;width:100%}
+.team-img{position:relative;width:100%;height:223px;border-radius:24px;background:#fff;overflow:hidden}
+.team-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.badges{display:flex;gap:16px;justify-content:center;width:100%}
+.laurel{position:relative;width:100px;height:100px;flex:none}
+.laurel img{position:absolute;left:calc(50% + .5px);top:calc(50% + .5px);width:104px;height:97px;transform:translate(-50%,-50%);object-fit:cover}
+.laurel p{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;text-align:center}
+.laurel .l1{top:25px;font-weight:500;font-size:12px;line-height:1.45;color:var(--gold)}
+.laurel .l2{top:44px;font-weight:600;font-size:13px;line-height:1.4;color:#fff}
+
+/* 03 Problem */
+.count{width:100%;background:var(--bg-subtle);border-radius:24px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.count b{font-weight:700;font-size:40px;line-height:1.2;letter-spacing:-1px;color:var(--brand)}
+.chip-alert{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--alert-bg);font-weight:600;font-size:13px;line-height:1.4;color:var(--alert)}
+.chip-alert img{width:6px;height:6px}
+.cards{display:flex;flex-wrap:wrap;gap:16px;width:100%}
+.card{flex:1 0 0;min-width:300px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:20px;box-shadow:var(--e2);display:flex;flex-direction:column;gap:6px}
+.card h3{font-weight:600;font-size:18px;line-height:1.4;letter-spacing:-.3px}
+.quote{gap:12px}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;line-height:1.4;color:var(--sec)}
+.who img{width:36px;height:36px;border-radius:18px;object-fit:cover}
+.quote blockquote{margin:0;font-weight:600;font-size:15px;line-height:1.6;letter-spacing:-.2px}
+
+/* 04 How · 06 Features 카드 */
+.how{background:var(--bg-subtle)}
+.step,.feat{width:100%;background:#fff;border:1px solid var(--border);border-radius:24px;padding:24px 20px 0;display:flex;flex-direction:column;align-items:flex-start;
+  filter:drop-shadow(0 2px 2px rgba(46,33,71,.04)) drop-shadow(0 4px 6px rgba(46,33,71,.08))}
+.step{gap:8px}.feat{gap:6px}
+.step-chip{padding:6px 12px;border-radius:999px;background:var(--brand-soft);font-weight:600;font-size:13px;line-height:1.4;color:var(--brand)}
+.title-l{font-weight:700;font-size:20px;line-height:1.4;letter-spacing:-.3px}
+.shot{position:relative;width:100%;height:250px;overflow:hidden}
+.feat .shot{height:220px}
+.feats{display:flex;flex-wrap:wrap;gap:16px;width:100%}
+
+/* 폰 목업 */
+.phone{position:absolute;transform:translateX(-50%);border:1.5px solid var(--lav200);box-shadow:var(--e3);overflow:hidden}
+.screen{position:absolute;left:6.5px;top:6.5px;overflow:hidden;background:#f9f9f9}
+.ph-how{left:calc(50% + .5px);top:16px;width:210px;height:447px;border-radius:31px;background:#191f28}
+.ph-how .screen{width:194px;height:431px;border-radius:25px}
+.ph-fe{left:calc(50% + .5px);top:16px;width:200px;height:425px;border-radius:29px;background:var(--ink)}
+.ph-fe .screen{width:184px;height:409px;border-radius:24px}
+.ph-sc{left:calc(50% + .5px);top:0;width:250px;height:536px;border-radius:37px;background:var(--ink)}
+.ph-sc .screen{width:234px;height:520px;border-radius:30px}
+
+/* 앱 화면: Figma 앱 좌표(가로 412)로 그리고 --k 배율로 줄인다 */
+.app{position:absolute;left:0;top:0;width:412px;height:915px;transform:scale(var(--k));transform-origin:0 0;background:#f9f9f9;overflow:hidden;
+  font-family:var(--pre);color:var(--ink);pointer-events:none;user-select:none}
+.app.white{background:#fff}
+.app p{margin:0}
+.app img{width:100%;height:100%}
+.t-ter{color:var(--ter)}.t-sec{color:var(--sec)}.t-brand{color:var(--brand)}.t-danger{color:var(--danger)}.t-warnfg{color:var(--warn-fg)}.fw6{font-weight:600}
+.a-time{position:absolute;left:24px;top:9px;font:600 14px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif;letter-spacing:-.28px}
+.a-status{position:absolute;left:330px;top:11px;width:62px;height:14px}
+.a-back{position:absolute;left:8px;top:44px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.a-title{position:absolute;left:56px;top:50px;font-weight:700;font-size:20px;line-height:1.4;letter-spacing:-.3px;white-space:nowrap}
+.a-sub{position:absolute;left:56px;top:80px;font-size:14px;line-height:1.55;letter-spacing:-.1px;color:var(--ter);white-space:nowrap}
+.ico{position:relative;display:block;flex:none;overflow:hidden}
+.ico-g,.ico-i{position:absolute;display:block}
+.a-content{position:absolute;left:16px;width:380px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.a-card{width:100%;background:#fff;border:1px solid var(--border);border-radius:24px;filter:drop-shadow(0 2px 2px rgba(46,33,71,.04)) drop-shadow(0 4px 6px rgba(46,33,71,.08))}
+.a-card.flat{border:0;filter:none;padding:2px 0}
+.a-stat{padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.a-stat-row{display:flex;align-items:center;width:100%}
+.sp{flex:1 0 0}
+.a-stat-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.a-num{font-weight:700;white-space:nowrap}
+.a-num b{font-size:40px;line-height:1.2;letter-spacing:-1px}
+.a-num span{font-size:20px;line-height:1.4;letter-spacing:-.3px;color:var(--ter)}
+.a-num span.jua{font-family:var(--jua);font-weight:400;font-size:26px;line-height:1.35;letter-spacing:0}
+.a-s12{font-weight:500;font-size:12px;line-height:1.45;white-space:nowrap}
+.a-s13{font-size:13px;line-height:1.4;white-space:nowrap}
+.a-s14{font-size:14px;line-height:1.55;letter-spacing:-.1px}
+.a-s15{font-size:15px;line-height:1.4;letter-spacing:-.2px}
+.a-l15{font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap}
+.a-l15n{font-size:15px;line-height:1.6;letter-spacing:-.2px}
+.a-l16{flex:1 0 0;font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.2px}
+.a-l17{font-weight:600;font-size:17px;line-height:1.4;letter-spacing:-.2px}
+.a-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:var(--bg-subtle);font-weight:600;font-size:13px;line-height:1.4;color:var(--brand);white-space:nowrap}
+.a-chip.abs{position:absolute}
+.a-chip.soft{background:var(--brand-soft);gap:4px;padding:6px 12px 6px 10px}
+.a-dot{width:8px;height:8px;display:block}
+.a-demo{position:absolute;left:250px;top:54px;display:inline-flex;align-items:center;gap:3px;padding:5px 10px 5px 8px;border-radius:999px;background:var(--bg-subtle);
+  border:1.5px dashed var(--brand);font-weight:600;font-size:13px;line-height:1.4;color:var(--brand)}
+.a-place{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--border);width:100%}
+.a-kids{padding:14px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.a-map{position:relative;width:350px;height:270px;border-radius:24px;background:var(--muted);overflow:hidden;flex:none}
+.a-roads{position:absolute;left:0;top:0;width:380px;height:250px}
+.a-point{position:absolute;left:182px;top:102px;width:56px;height:56px}
+.a-plabel{position:absolute;left:151.5px;top:60px;background:#fff;border-radius:12px;padding:7px 12px;font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap}
+.krow{display:flex;justify-content:space-between;width:100%}
+.kid{width:62px;display:flex;flex-direction:column;align-items:center;gap:3px;flex:none}
+.kav{position:relative;width:46px;height:46px}
+.kring{position:absolute;inset:0}
+.kface{position:absolute;left:6px;top:6px;width:34px;height:34px}
+.kname{position:absolute;left:0;top:0;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;line-height:1.4}
+.kbadge{position:absolute;left:31px;top:-3px;width:16px;height:16px;border:2px solid #fff;border-radius:999px}
+.kglyph{position:absolute;left:3px;top:3px;width:10px;height:10px}
+.kstat{width:100%;text-align:center;font-weight:500;font-size:11px;line-height:1.45;min-height:16px;white-space:nowrap}
+.a-banner{width:100%;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px}
+.a-banner.alert{background:var(--alert-bg)}.a-banner.warnbg{background:var(--warn-bg)}
+.a-bt{flex:1 0 0;display:flex;flex-direction:column;gap:1px}
+.a-bt1{font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.2px}
+.a-bt2{font-size:14px;line-height:1.55;letter-spacing:-.1px;color:var(--sec)}
+.a-pill{display:inline-flex;align-items:center;gap:4px;padding:9px 13px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap;flex:none}
+.a-pill.alt{background:var(--bg-subtle);color:var(--brand)}
+.a-bottom{position:absolute;left:16px;width:380px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.a-bottom.grad{left:0;width:412px;top:709px;height:206px;padding:24px 16px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+.a-btn{display:flex;align-items:center;justify-content:center;width:380px;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:17px;line-height:1.4;letter-spacing:-.2px;flex:none}
+.a-btn.h56{height:56px}.a-btn.h52{height:52px}
+.a-btn.alt{background:var(--bg-subtle);color:var(--brand)}
+.a-txtbtn{padding:10px 8px;font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.2px;color:var(--brand)}
+.a-gesture{position:absolute;left:152px;top:901px;width:108px;height:4px;border-radius:999px;background:var(--ink)}
+.a-list{padding:4px 0;display:flex;flex-direction:column}
+.a-lrow{display:flex;align-items:center;gap:12px;padding:13px 18px;border-bottom:1px solid var(--border);width:100%}
+.a-lrow.last{border-bottom:0}
+.a-ibox{width:40px;height:40px;border-radius:12px;background:var(--brand-soft);display:flex;align-items:center;justify-content:center;flex:none}
+.a-ibox.green{background:var(--ok-bg)}
+.a-note{width:100%;display:flex;align-items:center;gap:10px;padding:13px 14px;border-radius:16px;background:var(--bg-subtle)}
+.a-note.soft{background:var(--brand-soft)}
+.a-note p{flex:1 0 0}
+.a-check{display:flex;align-items:center;gap:10px;width:380px;height:56px;padding:15px 16px;border-radius:999px;background:#fff;font-weight:600;font-size:17px;line-height:1.4;letter-spacing:-.2px}
+.a-check .a-cb{width:24px;height:24px;flex:none}
+.a-lockbg{position:absolute;left:50%;top:calc(50% + .5px);width:800px;height:1200px;transform:translate(-50%,-50%)}
+.a-lockbg img{object-fit:cover}
+.a-date{position:absolute;left:145px;top:78px;font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.2px;white-space:nowrap}
+.a-clock{position:absolute;left:91px;top:107px;font:600 92px/1.1 -apple-system,"SF Pro Display",system-ui,sans-serif;letter-spacing:-1.84px;white-space:nowrap}
+.a-notif{position:absolute;left:16px;top:300px;width:380px;padding:14px 16px 16px;border-radius:24px;background:rgba(255,255,255,.8);display:flex;flex-direction:column;gap:4px;
+  filter:drop-shadow(0 2px 2px rgba(46,33,71,.04)) drop-shadow(0 4px 6px rgba(46,33,71,.08))}
+.a-nhead{display:flex;align-items:center;gap:8px}
+.a-appicon{width:22px;height:22px;border-radius:4px;background:var(--lav);display:flex;align-items:center;justify-content:center}
+.a-odi{width:11.8px;height:14.2px;display:block}
+.a-auto{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.a-grow{flex:1 0 0;display:flex;flex-direction:column;gap:2px;min-width:0}
+.a-lthead{position:absolute;left:24px;top:52px;width:364px;height:32px;display:flex;align-items:center;justify-content:space-between}
+.a-logo{font-family:"Fredoka",var(--pre);font-weight:700;font-size:26px}
+.a-lthero{display:flex;flex-direction:column;gap:6px;padding:4px 8px 8px;width:100%}
+.a-jua34{font-family:var(--jua);font-size:34px;line-height:1.35}
+.a-sos{width:180px;height:180px;border-radius:999px;background:var(--brand);border:12px solid var(--brand-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  color:#fff;font-weight:600;font-size:17px;line-height:1.4;letter-spacing:-.2px;text-align:center}
+.a-call{position:absolute;left:16px;top:794px;width:380px;padding:4px 0 6px}
+.a-call .a-lrow{padding:12px 18px}
+.a-round{width:44px;height:44px;border-radius:999px;background:var(--bg-subtle);display:flex;align-items:center;justify-content:center;flex:none}
+.a-opt{display:flex;align-items:center;gap:12px;padding:14px 16px}
+.a-radio{width:22px !important;height:22px !important;flex:none}
+.a-sum{padding:2px 0;display:flex;flex-direction:column}
+.a-sumh{display:flex;align-items:center;gap:10px;padding:16px 18px}
+.a-chev{width:20px !important;height:20px !important;flex:none}
+.a-sumd{padding:0 18px 16px}
+.a-panel{background:var(--muted);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.a-item{display:flex;align-items:center;gap:12px}
+.a-item .a-s12{width:38px}
+.a-div{display:block;height:1px;background:var(--border)}
+
+/* 05 Showcase */
+.showcase{background:var(--brand)}
+.showcase .overline,.showcase .body-s{color:var(--lav200)}
+.showcase .h2{color:#fff}
+.showcase .callout .body-s{color:var(--sec)}
+.sc-visual{position:relative;width:100%;height:470px;overflow:hidden}
+.marker{position:absolute;left:calc(50% + 125.5px);transform:translateX(-50%);width:28px;height:28px;border-radius:999px;background:#fff;border:2px solid var(--brand);
+  box-shadow:var(--e2);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:13px;line-height:1.4;color:var(--brand)}
+.callouts{display:flex;flex-wrap:wrap;gap:8px;width:100%}
+.callout{flex:1 0 0;min-width:300px;min-height:100px;background:#fff;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.callout .n{width:24px;height:24px;border-radius:999px;background:var(--brand);color:#fff;font-weight:500;font-size:11px;line-height:1.45;display:flex;align-items:center;justify-content:center;flex:none}
+.callout h3{font-weight:600;font-size:16px;line-height:1.4;letter-spacing:-.2px}
+.callout div{display:flex;flex-direction:column;gap:2px}
+
+/* 07 오디 도우미 */
+.helper{background:var(--bg-subtle);gap:16px}
+.helper .bubble{position:static;padding:12px 18px;border-radius:20px;font-size:16px}
+.helper-odi{width:220px;height:220px;mix-blend-mode:multiply}
+.helper .h2,.helper .body-s{width:100%;text-align:center}
+.helper .btn{width:auto;padding:0 24px;margin-top:8px}
+
+/* 08 Target */
+.tlist{width:100%;background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--e2);padding:8px 20px;margin:0;list-style:none}
+.tlist li{display:flex;align-items:center;gap:12px;padding:14px 0;font-weight:600;font-size:15px;line-height:1.6;letter-spacing:-.2px}
+.tlist li+li{border-top:1px solid var(--border)}
+.tcheck{width:24px;height:24px;border-radius:999px;background:var(--ok-bg);display:flex;align-items:center;justify-content:center;flex:none}
+.tcheck img{width:14px;height:14px}
+
+/* 09 Early bird */
+.eb{padding:16px 20px 64px}
+.eb-card{width:100%;background:var(--brand);border-radius:32px;padding:32px 24px 28px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.eb-ring{width:132px;height:132px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center}
+.eb-ring img{width:120px;height:120px;object-fit:cover;mix-blend-mode:multiply}
+.eb-card .overline,.eb-card .body-s{color:var(--lav200)}
+.eb-card .h2{color:#fff}
+.benefits{width:100%;background:#fff;border-radius:20px;padding:16px 18px;margin:0;list-style:none;display:flex;flex-direction:column;gap:10px;text-align:left}
+.benefits li{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;line-height:1.4;letter-spacing:-.2px}
+.benefits img{width:8px;height:8px}
+.caption{font-weight:500;font-size:12px;line-height:1.45}
+.eb-card .caption{color:var(--lav200)}
+
+/* 10 FAQ */
+.faq{background:var(--bg-subtle);gap:16px}
+.qa{width:100%;background:#fff;border:1px solid var(--border);border-radius:24px;padding:18px 20px}
+.qa summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;line-height:1.4}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary .q{font-family:var(--jua);font-size:20px;color:var(--brand)}
+.qa summary .t{flex:1 0 0;font-weight:600;font-size:16px;letter-spacing:-.2px}
+.qa summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--ter);border-bottom:2px solid var(--ter);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.qa[open] summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
+.qa .body-s{margin-top:8px}
+@media (prefers-reduced-motion:reduce){.qa summary::after{transition:none}}
+
+/* 11 Footer */
+.footer{background:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:40px 20px calc(120px + env(safe-area-inset-bottom))}
+.flogo{display:flex;align-items:center;gap:8px;font-family:var(--jua);font-size:20px;line-height:1.4;color:#fff}
+.flogo img{width:32px;height:32px;border-radius:10px;object-fit:cover}
+.footer .body-s{color:var(--lav200)}
+.snu.inv{background:transparent;border-color:var(--lav300)}
+.snu.inv span{color:#fff}
+.footer .caption{color:var(--lav300)}
+.footer .caption a{color:var(--lav200)}
+.privacy{font-weight:500;font-size:12px;line-height:1.55;color:var(--lav300)}
+.privacy b{color:var(--lav200);font-weight:600}
+.privacy ul{margin:4px 0 8px;padding-left:16px}
+
+/* Sticky CTA */
+.sticky{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:430px;z-index:50;background:#fff;border-top:1px solid var(--border);
+  display:flex;align-items:center;gap:12px;padding:12px 20px calc(20px + env(safe-area-inset-bottom))}
+.sticky img{width:44px;height:44px;border-radius:14px;object-fit:cover;flex:none}
+.sticky .btn{height:52px;flex:1 0 0}
+.sticky .btn-consult{display:none}
+[data-src="fax"] .sticky .btn-consult{display:flex}
+[data-src="fax"] .sticky .btn-eb{display:none}
+
+/* 신청 창 */
+dialog.apply{border:0;padding:0;width:min(100% - 32px,398px);max-height:calc(100% - 32px);border-radius:24px;box-shadow:var(--e3);color:var(--ink)}
+dialog.apply::backdrop{background:rgba(46,33,71,.45)}
+.apply form,.apply .done{padding:24px 20px 20px;display:flex;flex-direction:column;gap:14px}
+.apply h2{font-family:var(--jua);font-weight:400;font-size:24px;line-height:1.35}
+.apply label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;line-height:1.4}
+.apply input[type=text],.apply input[type=tel]{height:48px;border:1px solid var(--border);border-radius:14px;padding:0 14px;font:400 16px var(--pre);color:var(--ink);background:#fff}
+.apply .agree{flex-direction:row;align-items:flex-start;gap:8px;font-weight:500;font-size:13px;line-height:1.5;color:var(--sec)}
+.apply .agree input{width:20px;height:20px;margin:0;accent-color:var(--brand);flex:none}
+.apply .privacy{color:var(--sec);background:var(--bg-subtle);border-radius:14px;padding:12px 14px}
+.apply .privacy b{color:var(--ink)}
+.apply .close{position:absolute;right:12px;top:12px;width:40px;height:40px;border:0;background:none;font-size:22px;color:var(--ter);cursor:pointer;border-radius:999px}
+.apply .done[hidden],.apply form[hidden]{display:none}
+.apply .msg{font-size:15px;line-height:1.6;color:var(--sec)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- 01 Hero -->
+<section class="hero" data-section="hero">
+  <div class="hero-text">
+    <p class="snu"><b>SNU</b><span>서울대 재학생 4명이 만든 서비스</span></p>
+    <h1 class="h1">아이들 활동에는<br>오디가 함께 할게요</h1>
+    <!-- F2 + F3 (docs/19): 핵심 문구 + 보조문 + "확인을 대체하지 않고 보조" -->
+    <p class="body-s center">아이들의 위치를 한눈에 파악하세요.<br>누가 곁에 있고, 누가 어디서 신호가 끊겼는지 바로 보여요.<br>눈으로 보는 건 선생님, 놓친 순간은 오디가 알려요.</p>
+  </div>
+  <div class="cta-stack">
+    <button type="button" class="btn btn-primary btn-eb" data-cta="earlybird" data-open="earlybird">얼리버드 신청하기</button>
+    <button type="button" class="btn btn-secondary btn-consult" data-cta="consult" data-open="consult">기관 도입 상담 받기</button>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-backdrop"><img src="assets/backdrop.svg" alt=""></div>
+    <div class="phone ph-hero" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.534"><p class="a-time">9:41</p><span class="a-status"><img src="assets/status-icons.svg" alt="" decoding="async"></span><p class="a-title" style="left:24px;top:48px">놀이터 바깥놀이</p><span class="a-chip abs" style="left:318px;top:54px"><span class="a-dot"><img src="assets/dot-brand.svg" alt="" decoding="async"></span>활동 중</span><span class="a-demo"><span class="ico" style="width:14px;height:14px"><span class="ico-g" style="inset:12.5% 25% 12.5% 20.83%"><span class="ico-i" style="inset:-5.56% -7.69%"><img src="assets/icon-bolt.svg" alt="" decoding="async"></span></span></span>데모</span><p class="a-sub" style="left:24px;top:80px">10:00 시작 · 참여 15명</p><div class="a-content" style="top:112px"><div class="a-card a-stat"><div class="a-stat-row"><div><p class="a-s14 t-ter">태그 수신</p><p class="a-num"><b>15</b><span>/15</span></p></div><span class="sp"></span><div class="a-stat-r"><span class="a-chip"><span class="a-dot"><img src="assets/dot-brand.svg" alt="" decoding="async"></span>폰 감지</span><p class="a-s12 t-ter">10:15 갱신</p></div></div><div class="a-place"><span class="ico" style="width:18px;height:18px"><span class="ico-g" style="inset:12.5% 20.83%"><span class="ico-i" style="inset:-5.56% -7.14%"><img src="assets/icon-loc.svg" alt="" decoding="async"></span></span></span><p class="a-s14 t-sec">출발 · 원 앞 마당 · 10:00</p></div></div><div class="a-card a-kids"><div class="a-map"><span class="a-roads"><img src="assets/map-roads.svg" alt="" decoding="async"></span><span class="a-point"><img src="assets/map-point.svg" alt="" decoding="async"></span><span class="a-plabel">10:25 공유 위치</span></div><p class="a-s13 t-sec fw6">참여 15명</p><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-full.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">민준</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-1.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">서준</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-full.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">도윤</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-2.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">유나</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-1.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">하준</span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-full.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">하늘</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-2.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">지우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-1.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">서아</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-full.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">시우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-3.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">예린</span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-4.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">하린</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-full.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">은우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-2.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">채원</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-1.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">주원</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/ring-full.svg" alt="" decoding="async"></span><span class="kface"><img src="assets/face.svg" alt="" decoding="async"></span><span class="kname">수아</span></div><p class="kstat t-ter"> </p></div></div></div></div><div class="a-bottom grad"><span class="a-btn alt h52">장소 기록</span><span class="a-btn h56">인원 확인</span><span class="a-txtbtn">활동 종료</span></div><span class="a-gesture"></span></div></div></div>
+    <div class="hero-odi"><img src="assets/odi-3d-hi.png" alt="손을 흔드는 오디 캐릭터" fetchpriority="high"></div>
+    <p class="bubble">15명 모두 곁에 있어요!</p>
+  </div>
+</section>
+
+<!-- 02 Team -->
+<section class="team" data-section="team">
+  <div class="team-top">
+    <h2 class="h2">서울대 재학생 4명이<br>직접 만들었어요</h2>
+    <p class="body-s">현장 선생님 인터뷰에서 시작했어요.<br>선생님이 아이에게 더 집중할 수 있도록<br>필요한 기능만 남겼어요.</p>
+    <div class="team-img"><img src="assets/odi-3d-team.png" alt="오디 캐릭터 네 명" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="badges">
+    <div class="laurel"><img src="assets/laurel.png" alt="" loading="lazy"><p class="l1">서울대</p><p class="l2">재학생 4명</p></div>
+    <div class="laurel"><img src="assets/laurel.png" alt="" loading="lazy"><p class="l1">현장 교사</p><p class="l2">인터뷰</p></div>
+    <div class="laurel"><img src="assets/laurel.png" alt="" loading="lazy"><p class="l1">시범 운영</p><p class="l2">준비 중</p></div>
+  </div>
+</section>
+
+<!-- 03 Problem (F6, F8: 번호 뺌) -->
+<section class="sec" data-section="problem">
+  <p class="overline">우리가 주목한 문제</p>
+  <h2 class="h2">바깥에 나가면<br>선생님은 계속 세고 있어요</h2>
+  <p class="body-s">놀이터, 공원, 체험학습 장소. 아이들은 금방 흩어지고, 선생님은 이동할 때마다 처음부터 다시 셉니다.</p>
+  <div class="count"><b>9 / 10</b><span class="chip-alert"><img src="assets/dot-alert.svg" alt="">1명이 안 보여요</span></div>
+  <div class="cards">
+    <div class="card"><h3>눈으로 세는 수밖에 없어요</h3><p class="body-s">이동할 때마다, 화장실을 다녀올 때마다 처음부터 다시 세야 해요.</p></div>
+    <div class="card"><h3>한 명이 안 보이면 모두 멈춰요</h3><p class="body-s">누가 없는지 찾는 동안 나머지 아이들도 함께 기다려야 해요.</p></div>
+    <div class="card"><h3>이동 중에는 한 명씩 셀 틈이 없어요</h3><p class="body-s">위치를 보여 주는 서비스는 많지만, 현장에서는 화면보다 아이를 봐야 해요.</p></div>
+    <figure class="card quote" style="margin:0">
+      <figcaption class="who"><img src="assets/odi-avatar.png" alt="" loading="lazy">현장 교사 인터뷰</figcaption>
+      <blockquote>“아이들이 모두 잘 있는지, 화장실을 갈 때나 잠깐 들를 때도 매번 처음부터 확인해요.”</blockquote>
+    </figure>
+  </div>
+</section>
+
+<!-- 04 How -->
+<section class="sec how" data-section="how">
+  <p class="overline">오디는</p>
+  <h2 class="h2">‘누가 함께 있는지’<br>그것만 확인해요</h2>
+  <p class="body-s">지도를 들여다볼 필요 없어요. 아이 옷에 단 태그와 선생님 휴대폰이면 충분해요.</p>
+  <div class="step"><span class="step-chip">STEP 01</span><h3 class="title-l">출발 전, 태그를 연결해요</h3>
+    <p class="body-s">활동을 만들고 기기 점검과 태그 연결을 확인해요. 안 잡히는 태그는 NFC로 바로 다시 연결해요.</p>
+    <div class="shot"><div class="phone ph-how" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.4709"><p class="a-time">9:41</p><span class="a-status"><img src="assets/how-status.svg" alt="" loading=lazy decoding="async"></span><span class="a-back"><span class="ico" style="width:24px;height:24px"><span class="ico-g" style="inset:20.83% 37.5% 20.83% 33.33%"><span class="ico-i" style="inset:-7.14% -14.29%"><img src="assets/how-back.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-title">태그 연결 확인</p><p class="a-sub">놀이터 바깥놀이</p><div class="a-content" style="top:124px"><div class="a-card a-stat"><div class="a-stat-row"><div><p class="a-s14 t-ter">태그 수신</p><p class="a-num"><b>14</b><span>/15</span></p></div><span class="sp"></span><div class="a-stat-r"><span class="a-chip"><span class="a-dot"><img src="assets/how-dot.svg" alt="" loading=lazy decoding="async"></span>폰 감지</span><p class="a-s12 t-ter">10:00 갱신</p></div></div></div><div class="a-banner warnbg"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:10.42% 22.01% 10.42% 29.17%"><span class="ico-i" style="inset:-5.26% -8.53% -5.26% -8.54%"><img src="assets/how-nfc.svg" alt="" loading=lazy decoding="async"></span></span></span><div class="a-bt"><p class="a-bt1 t-warnfg">하린 태그가 안 잡혀요</p><p class="a-bt2">휴대폰에 대서 다시 연결</p></div><span class="a-pill">NFC로 연결</span></div><div class="a-card a-kids"><p class="a-s13 t-sec fw6">참여 15명</p><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">민준</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">서준</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">도윤</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring2.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">유나</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하준</span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하늘</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring2.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">지우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">서아</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">시우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring3.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">예린</span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kface"><img src="assets/how-face-off.svg" alt="" loading=lazy decoding="async"></span><span class="kname t-ter">하린</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/how-glyph-off.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter">안 잡힘</p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">은우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring2.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">채원</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">주원</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/how-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/how-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">수아</span></div><p class="kstat t-ter"> </p></div></div></div></div><div class="a-bottom" style="top:819px"><span class="a-btn h56">다음</span></div><span class="a-gesture"></span></div></div></div></div></div>
+  <div class="step"><span class="step-chip">STEP 02</span><h3 class="title-l">아이들의 위치를 한눈에 파악하세요</h3>
+    <p class="body-s">누가 곁에 있고, 누가 어디서 신호가 끊겼는지 바로 보여요.</p>
+    <div class="shot"><div class="phone ph-how" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.4709"><p class="a-time">9:41</p><span class="a-status"><img src="assets/how-status.svg" alt="" loading=lazy decoding="async"></span><span class="a-back"><span class="ico" style="width:24px;height:24px"><span class="ico-g" style="inset:20.83% 37.5% 20.83% 33.33%"><span class="ico-i" style="inset:-7.14% -14.29%"><img src="assets/how-back.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-title">출발 전 확인</p><p class="a-sub">놀이터 바깥놀이</p><div class="a-content" style="top:124px"><div class="a-card a-list"><div class="a-lrow"><span class="a-ibox"><span class="ico" style="width:22px;height:22px"><span class="ico-g" style="inset:12.5% 20.83%"><span class="ico-i" style="inset:-5.56% -7.14%"><img src="assets/how-loc.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-l16">출발 장소</p><p class="a-s14 t-sec">원 앞 마당</p></div><div class="a-lrow"><span class="a-ibox"><span class="ico" style="width:22px;height:22px"><span class="ico-g" style="inset:14.58%"><span class="ico-i" style="inset:-5.88%"><img src="assets/how-clock.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-l16">출발 시각</p><p class="a-s14 t-sec">10:02</p></div><div class="a-lrow last"><span class="a-ibox"><span class="ico" style="width:22px;height:22px"><span class="ico-g" style="inset:12.5% 20.83%"><span class="ico-i" style="inset:-5.56% -7.14%"><img src="assets/how-loc2.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-l16">위치</p><p class="a-s14 t-sec">자동 기록</p></div></div><div class="a-note"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:12.5% 29.17%"><span class="ico-i" style="inset:-5.56% -10%"><img src="assets/how-phone.svg" alt="" loading=lazy decoding="async"></span></span></span><p class="a-s14 t-brand">시작하면 누가 곁에 있는지 홈에서 바로 보여요</p></div></div><div class="a-bottom" style="top:757px"><span class="a-check"><img src="assets/how-checkbox.svg" alt="" class="a-cb" loading=lazy decoding="async"><span>아이들을 직접 확인했어요</span></span><span class="a-btn h56">활동 시작</span></div><span class="a-gesture"></span></div></div></div></div></div>
+  <div class="step"><span class="step-chip">STEP 03</span><h3 class="title-l">필요할 때만 알려요</h3>
+    <p class="body-s">신호가 끊기면 소리 · 진동 · 잠금화면 알림으로 누가 안 보이는지 이름을 알려요.</p>
+    <div class="shot"><div class="phone ph-how" aria-hidden="true"><div class="screen"><div class="app white" style="--k:0.4709"><div class="a-lockbg"><img src="assets/how-lockscreen-bg.jpg" alt="" loading=lazy decoding="async"></div><p class="a-time">9:41</p><span class="a-status"><img src="assets/how-status-lock.svg" alt="" loading=lazy decoding="async"></span><p class="a-date">11월 23일 일요일</p><p class="a-clock">10:22</p><div class="a-notif"><div class="a-nhead"><span class="a-appicon"><span class="a-odi"><img src="assets/how-odi-glyph.svg" alt="" loading=lazy decoding="async"></span></span><p class="a-s13 t-sec fw6">오디 · 지금</p></div><p class="a-l17">민준 확인 필요</p><p class="a-s14 t-sec">태그 신호 미수신 40초 · 원 앞 마당</p></div><span class="a-gesture" style=background:#fff></span></div></div></div></div></div>
+</section>
+
+<!-- 05 Showcase (F7) -->
+<section class="sec centered showcase" data-section="showcase">
+  <p class="overline">앱 화면</p>
+  <h2 class="h2 center">알림이 오면<br>이름만 보면 돼요</h2>
+  <p class="body-s center">평소엔 조용하고, 확인이 필요할 때만 알려요.</p>
+  <div class="sc-visual">
+    <div class="phone ph-sc" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.568"><p class="a-time">9:41</p><span class="a-status"><img src="assets/sc-status.svg" alt="" loading=lazy decoding="async"></span><p class="a-title" style="left:24px;top:48px">놀이터 바깥놀이</p><span class="a-chip abs" style="left:318px;top:54px"><span class="a-dot"><img src="assets/sc-dot.svg" alt="" loading=lazy decoding="async"></span>활동 중</span><span class="a-demo"><span class="ico" style="width:14px;height:14px"><span class="ico-g" style="inset:12.5% 25% 12.5% 20.83%"><span class="ico-i" style="inset:-5.56% -7.69%"><img src="assets/sc-bolt.svg" alt="" loading=lazy decoding="async"></span></span></span>데모</span><p class="a-sub" style="left:24px;top:80px">10:00 시작 · 참여 15명</p><div class="a-content" style="top:112px"><div class="a-banner alert"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:16.67% 12.5%"><span class="ico-i" style="inset:-6.25% -5.56%"><img src="assets/sc-warn.svg" alt="" loading=lazy decoding="async"></span></span></span><div class="a-bt"><p class="a-bt1 t-danger">민준 확인 필요</p><p class="a-bt2">태그 신호 미수신 · 10:22</p></div><span class="a-pill">보기</span></div><div class="a-card a-stat"><div class="a-stat-row"><div><p class="a-s14 t-ter">태그 수신</p><p class="a-num"><b>14</b><span>/15</span></p></div><span class="sp"></span><div class="a-stat-r"><span class="a-chip"><span class="a-dot"><img src="assets/sc-dot.svg" alt="" loading=lazy decoding="async"></span>폰 감지</span><p class="a-s12 t-ter">10:22 갱신</p></div></div><div class="a-place"><span class="ico" style="width:18px;height:18px"><span class="ico-g" style="inset:12.5% 20.83%"><span class="ico-i" style="inset:-5.56% -7.14%"><img src="assets/sc-loc.svg" alt="" loading=lazy decoding="async"></span></span></span><p class="a-s14 t-sec">출발 · 원 앞 마당 · 10:00</p></div></div><div class="a-card a-kids"><div class="a-map"><span class="a-roads"><img src="assets/sc-roads.svg" alt="" loading=lazy decoding="async"></span><span class="a-point"><img src="assets/sc-point.svg" alt="" loading=lazy decoding="async"></span><span class="a-plabel">10:25 공유 위치</span></div><p class="a-s13 t-sec fw6">참여 15명</p><div class="krow"><div class="kid"><div class="kav"><span class="kface"><img src="assets/sc-face-alert.svg" alt="" loading=lazy decoding="async"></span><span class="kname t-danger">민준</span><span class="kbadge" style="background:#f2545b"><span class="kglyph"><img src="assets/sc-glyph-alert.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-danger">확인 필요</p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">서준</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">도윤</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring2.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">유나</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하준</span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하늘</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring2.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">지우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">서아</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">시우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring3.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">예린</span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring4.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하린</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">은우</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring2.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">채원</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">주원</span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kring"><img src="assets/sc-ring1.svg" alt="" loading=lazy decoding="async"></span><span class="kface"><img src="assets/sc-face.svg" alt="" loading=lazy decoding="async"></span><span class="kname">수아</span></div><p class="kstat t-ter"> </p></div></div></div></div><div class="a-bottom grad"><span class="a-btn alt h52">장소 기록</span><span class="a-btn h56">인원 확인</span><span class="a-txtbtn">활동 종료</span></div><span class="a-gesture"></span></div></div></div>
+    <span class="marker" style="top:91px" aria-hidden="true">1</span>
+    <span class="marker" style="top:157px" aria-hidden="true">2</span>
+    <span class="marker" style="top:281px" aria-hidden="true">3</span>
+    <span class="marker" style="top:400px" aria-hidden="true">4</span>
+  </div>
+  <div class="callouts">
+    <div class="callout"><span class="n">1</span><div><h3>확인 필요 배너</h3><p class="body-s">누가 안 보이는지 이름과 시각으로 알려요. ‘보기’를 누르면 바로 상세로.</p></div></div>
+    <div class="callout"><span class="n">2</span><div><h3>태그 수신 14 / 15</h3><p class="body-s">지금 곁에 있는 아이 수를 한눈에 봐요.</p></div></div>
+    <div class="callout"><span class="n">3</span><div><h3>지도 · 공유 위치</h3><p class="body-s">신호가 끊긴 곳과 시각을 지도에 보여 줘요.</p></div></div>
+    <div class="callout"><span class="n">4</span><div><h3>링 색으로 상태 확인</h3><p class="body-s">초록은 곁에, 주황은 신호 약함, 빨강은 확인이 필요해요.</p></div></div>
+  </div>
+</section>
+
+<!-- 06 Features (F4) -->
+<section class="sec" data-section="features">
+  <p class="overline">이렇게 만들었어요</p>
+  <h2 class="h2">현장 선생님 기준으로<br>덜어냈어요</h2>
+  <div class="feats">
+    <div class="feat"><h3 class="title-l">인원 확인은 남은 아이만</h3><p class="body-s">신호가 잡힌 아이는 자동으로 넘기고, 남은 아이만 NFC나 눈으로 확인해요.</p><div class="shot"><div class="phone ph-fe" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.4466"><p class="a-time">9:41</p><span class="a-status"><img src="assets/fe-status.svg" alt="" loading=lazy decoding="async"></span><span class="a-back"><span class="ico" style="width:24px;height:24px"><span class="ico-g" style="inset:20.83% 37.5% 20.83% 33.33%"><span class="ico-i" style="inset:-7.14% -14.29%"><img src="assets/fe-back.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-title">인원 확인</p><p class="a-sub">10:38</p><div class="a-content" style="top:124px"><div class="a-card a-auto"><span class="a-ibox green"><span class="ico" style="width:22px;height:22px"><span class="ico-g" style="inset:31.25% 20.83% 29.17% 20.83%"><span class="ico-i" style="inset:-10.53% -7.14%"><img src="assets/fe-check.svg" alt="" loading=lazy decoding="async"></span></span></span></span><div class="a-grow"><p class="a-l17">자동 확인 13명</p><p class="a-s14 t-ter">태그 신호가 잡혀 넘겼어요</p></div></div><p class="a-s15 t-sec fw6">직접 확인 2명 남음</p><div class="a-card a-list"><div class="a-lrow"><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-warn.svg" alt="" loading=lazy decoding="async"></span><span class="kname t-warnfg">하린</span><span class="kbadge" style="background:#ff9a3c"><span class="kglyph"><img src="assets/fe-glyph-warn.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-warnfg"> </p></div><div class="a-grow"><p class="a-l16">하린</p><p class="a-s14 t-ter">신호 약함 · 10:37</p></div><span class="a-pill alt"><span class="ico" style="width:18px;height:18px"><span class="ico-g" style="inset:10.42% 22.01% 10.42% 29.17%"><span class="ico-i" style="inset:-5.26% -8.53% -5.26% -8.54%"><img src="assets/fe-nfc.svg" alt="" loading=lazy decoding="async"></span></span></span>NFC</span><span class="a-pill">확인</span></div><div class="a-lrow last"><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-warn.svg" alt="" loading=lazy decoding="async"></span><span class="kname t-warnfg">예린</span><span class="kbadge" style="background:#ff9a3c"><span class="kglyph"><img src="assets/fe-glyph-warn.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-warnfg"> </p></div><div class="a-grow"><p class="a-l16">예린</p><p class="a-s14 t-ter">신호 약함 · 10:37</p></div><span class="a-pill alt"><span class="ico" style="width:18px;height:18px"><span class="ico-g" style="inset:10.42% 22.01% 10.42% 29.17%"><span class="ico-i" style="inset:-5.26% -8.53% -5.26% -8.54%"><img src="assets/fe-nfc.svg" alt="" loading=lazy decoding="async"></span></span></span>NFC</span><span class="a-pill">확인</span></div></div></div><div class="a-bottom" style="top:819px"><span class="a-btn h56">확인 완료</span></div><span class="a-gesture"></span></div></div></div></div></div>
+    <div class="feat"><h3 class="title-l">안심 태그 · 발견 신고</h3><p class="body-s">아이를 발견한 어른이 태그를 탭하면 선생님에게 바로 알려져요. 위치는 동의한 경우에만 전달돼요.</p><div class="shot"><div class="phone ph-fe" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.4466"><p class="a-time">9:41</p><span class="a-status"><img src="assets/fe-status.svg" alt="" loading=lazy decoding="async"></span><div class="a-lthead"><p class="a-logo">ODI</p><span class="a-chip soft"><span class="ico" style="width:16px;height:16px"><span class="ico-g" style="inset:10.42% 22.01% 10.42% 29.17%"><span class="ico-i" style="inset:-5.26% -8.53% -5.26% -8.54%"><img src="assets/fe-nfc-chip.svg" alt="" loading=lazy decoding="async"></span></span></span>안심 태그</span></div><div class="a-content" style="top:104px"><div class="a-lthero"><p class="a-jua34">아이를 발견하셨나요?</p><p class="a-s15 t-sec">아래 버튼을 누르면 선생님에게 바로 알려져요</p></div></div><div class="a-bottom" style="top:386px;gap:18px"><span class="a-sos"><span class="ico" style="width:34px;height:34px"><span class="ico-g" style="inset:20.83% 16.67% 12.5% 16.67%"><span class="ico-i" style="inset:-6.25%"><img src="assets/fe-bell.svg" alt="" loading=lazy decoding="async"></span></span></span><span>선생님에게<br>알리기</span></span><p class="a-s12 t-ter">알리면 지금 위치가 선생님에게 한 번 전달돼요</p></div><div class="a-card a-call"><div class="a-lrow last"><span class="a-ibox"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:18.75% 20.83% 16.67% 20.83%"><span class="ico-i" style="inset:-6.45% -7.14% -6.46% -7.14%"><img src="assets/fe-user.svg" alt="" loading=lazy decoding="async"></span></span></span></span><div class="a-grow"><p class="a-l15">원장님에게 연락하기</p><p class="a-s14 t-sec">원장님에게 바로 전화가 연결돼요</p></div><span class="a-round"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:12.5% 29.17%"><span class="ico-i" style="inset:-5.56% -10%"><img src="assets/fe-phone.svg" alt="" loading=lazy decoding="async"></span></span></span></span></div></div><span class="a-gesture"></span></div></div></div></div></div>
+    <div class="feat"><h3 class="title-l">휴대폰 하나로</h3><p class="body-s">허브 없이 선생님 휴대폰이 아이들 신호를 직접 들어요.</p><div class="shot"><div class="phone ph-fe" aria-hidden="true"><div class="screen"><div class="app white" style="--k:0.4466"><p class="a-time">9:41</p><span class="a-status"><img src="assets/fe-status-white.svg" alt="" loading=lazy decoding="async"></span><span class="a-back"><span class="ico" style="width:24px;height:24px"><span class="ico-g" style="inset:20.83% 37.5% 20.83% 33.33%"><span class="ico-i" style="inset:-7.14% -14.29%"><img src="assets/fe-back.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-title">감지 방식</p><p class="a-sub">숲 체험</p><div class="a-content" style="top:124px"><div class="a-card flat"><div class="a-opt"><img src="assets/fe-radio-a.svg" alt="" class="a-radio" loading=lazy decoding="async"><div class="a-grow"><p class="a-l16">휴대폰</p><p class="a-s14 t-ter">선생님 휴대폰이 직접 신호를 받음</p></div></div></div><div class="a-note"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:12.5% 29.17%"><span class="ico-i" style="inset:-5.56% -10%"><img src="assets/fe-phone.svg" alt="" loading=lazy decoding="async"></span></span></span><p class="a-s14 t-brand">허브 없이 휴대폰 하나로 시작해요</p></div></div><div class="a-bottom" style="top:819px"><span class="a-btn h56">만들기</span></div><span class="a-gesture"></span></div></div></div></div></div>
+    <div class="feat"><h3 class="title-l">태그 회수도 한 번에</h3><p class="body-s">활동이 끝나면 NFC 탭으로 태그를 회수하고, 못 찾은 태그는 분실로 기록해요.</p><div class="shot"><div class="phone ph-fe" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.4466"><p class="a-time">9:41</p><span class="a-status"><img src="assets/fe-status.svg" alt="" loading=lazy decoding="async"></span><span class="a-back"><span class="ico" style="width:24px;height:24px"><span class="ico-g" style="inset:20.83% 37.5% 20.83% 33.33%"><span class="ico-i" style="inset:-7.14% -14.29%"><img src="assets/fe-back.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-title">태그 회수</p><p class="a-sub">놀이터 바깥놀이 · 10:51</p><div class="a-content" style="top:124px"><div class="a-card a-stat"><div class="a-stat-row"><div><p class="a-s14 t-ter">태그 회수</p><p class="a-num"><b>14</b><span class="jua">/15</span></p></div><span class="sp"></span><p class="a-s12 t-ter">보관함 · NFC 탭</p></div></div><div class="a-note soft"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:10.42% 22.01% 10.42% 29.17%"><span class="ico-i" style="inset:-5.26% -8.53% -5.26% -8.54%"><img src="assets/fe-nfc-card.svg" alt="" loading=lazy decoding="async"></span></span></span><p class="a-s14 t-brand">보관함에 넣거나 휴대폰에 대면 회수</p></div><div class="a-card a-kids"><p class="a-s13 t-sec fw6">회수 현황</p><div class="krow"><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">민준</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">서준</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">도윤</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">유나</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하준</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">하늘</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">지우</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">서아</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">시우</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">예린</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div></div><div class="krow"><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-miss.svg" alt="" loading=lazy decoding="async"></span><span class="kname t-warnfg">하린</span><span class="kbadge" style="background:#ff9a3c"><span class="kglyph"><img src="assets/fe-glyph-miss.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-warnfg">미회수</p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">은우</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">채원</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">주원</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div><div class="kid"><div class="kav"><span class="kface"><img src="assets/fe-face-done.svg" alt="" loading=lazy decoding="async"></span><span class="kname">수아</span><span class="kbadge" style="background:#9a91ad"><span class="kglyph"><img src="assets/fe-glyph-done.svg" alt="" loading=lazy decoding="async"></span></span></div><p class="kstat t-ter"> </p></div></div></div></div><div class="a-bottom" style="top:769px;gap:8px"><span class="a-btn h56">회수 완료</span><span class="a-txtbtn">분실로 기록</span></div><span class="a-gesture"></span></div></div></div></div></div>
+    <div class="feat"><h3 class="title-l">활동 요약은 자동으로</h3><p class="body-s">확인 필요 알림, 장소 기록, 기기 문제까지 활동이 끝나면 정리돼요.</p><div class="shot"><div class="phone ph-fe" aria-hidden="true"><div class="screen"><div class="app" style="--k:0.4466"><p class="a-time">9:41</p><span class="a-status"><img src="assets/fe-status.svg" alt="" loading=lazy decoding="async"></span><span class="a-back"><span class="ico" style="width:24px;height:24px"><span class="ico-g" style="inset:20.83% 37.5% 20.83% 33.33%"><span class="ico-i" style="inset:-7.14% -14.29%"><img src="assets/fe-back.svg" alt="" loading=lazy decoding="async"></span></span></span></span><p class="a-title">활동 요약</p><p class="a-sub">놀이터 바깥놀이 · 10:00 – 10:52</p><div class="a-content" style="top:124px"><div class="a-card a-sum"><div class="a-sumh"><p class="a-grow a-l15n">확인 필요 알림</p><p class="a-l15 t-brand">2회</p><img src="assets/fe-chev-up.svg" alt="" class="a-chev" loading=lazy decoding="async"></div><div class="a-sumd"><div class="a-panel"><div class="a-item"><p class="a-s12 t-ter">10:22</p><p class="a-s14">민준 · 1분 뒤 직접 확인</p></div><div class="a-item"><p class="a-s12 t-ter">10:44</p><p class="a-s14">하린 · 태그 문제로 기록</p></div></div></div><span class="a-div"></span><div class="a-sumh"><p class="a-grow a-l15n">장소 기록</p><p class="a-l15">4곳</p><img src="assets/fe-chev-down.svg" alt="" class="a-chev" loading=lazy decoding="async"></div><span class="a-div"></span><div class="a-sumh"><p class="a-grow a-l15n">기기 문제</p><p class="a-l15">2건</p><img src="assets/fe-chev-down.svg" alt="" class="a-chev" loading=lazy decoding="async"></div></div><div class="a-note soft"><span class="ico" style="width:20px;height:20px"><span class="ico-g" style="inset:26.16% 11.43% 24.97% 14.48%"><span class="ico-i" style="inset:-8.53% -5.62%"><img src="assets/fe-cloud.svg" alt="" loading=lazy decoding="async"></span></span></span><p class="a-s14 t-brand">기록을 저장했어요</p></div></div><div class="a-bottom" style="top:819px"><span class="a-btn h56">홈으로</span></div><span class="a-gesture"></span></div></div></div></div></div>
+  </div>
+</section>
+
+<!-- 07 오디 도우미 (F10) -->
+<section class="sec centered helper" data-section="helper">
+  <p class="bubble">활동 기록, 제가 정리해 드릴까요?</p>
+  <img class="helper-odi" src="assets/odi-3d-phone.png" alt="휴대폰을 든 오디 캐릭터" loading="lazy" decoding="async">
+  <h2 class="h2">궁금한 건<br>오디에게 물어보세요</h2>
+  <p class="body-s">홈의 ‘오디’ 버튼을 누르면 활동 기록 도우미가<br>오늘 있었던 일을 정리해 드려요.</p>
+  <a class="btn btn-secondary" href="../agent/" data-cta="to_agent">오디AI 보기</a>
+</section>
+
+<!-- 08 Target -->
+<section class="sec" data-section="target">
+  <p class="overline">이런 곳을 위해</p>
+  <h2 class="h2">바깥 활동이 많은<br>유치원 · 어린이집</h2>
+  <ul class="tlist">
+    <li><span class="tcheck"><img src="assets/target-check.svg" alt=""></span>바깥놀이 · 산책이 매일 있는 반</li>
+    <li><span class="tcheck"><img src="assets/target-check.svg" alt=""></span>현장체험학습을 자주 가는 기관</li>
+    <li><span class="tcheck"><img src="assets/target-check.svg" alt=""></span>선생님 한 명이 여러 아이를 인솔하는 활동</li>
+  </ul>
+</section>
+
+<!-- 09 Early bird (F11) -->
+<section class="eb" data-section="earlybird" id="earlybird">
+  <div class="eb-card">
+    <div class="eb-ring"><img src="assets/odi-3d-wave.png" alt="" loading="lazy" decoding="async"></div>
+    <p class="overline">EARLY BIRD</p>
+    <h2 class="h2">출시 전에<br>먼저 만나 보세요</h2>
+    <p class="body-s">시범 운영을 함께할 기관과 선생님을 찾고 있어요.</p>
+    <ul class="benefits">
+      <li><img src="assets/eb-dot.svg" alt="">얼리버드 전용 가격 안내</li>
+      <li><img src="assets/eb-dot.svg" alt="">시범 운영 기관 우선 선정</li>
+      <li><img src="assets/eb-dot.svg" alt="">출시 소식 가장 먼저 받기</li>
+    </ul>
+    <div class="cta-stack">
+      <button type="button" class="btn btn-white btn-eb" data-cta="earlybird" data-open="earlybird">얼리버드 신청하기</button>
+      <button type="button" class="btn btn-outline-inv btn-consult" data-cta="consult" data-open="consult">기관 도입 상담 받기</button>
+    </div>
+    <p class="caption">오디는 지금 개발 중이에요. 신청만으로는 결제되지 않아요.</p>
+  </div>
+</section>
+
+<!-- 10 FAQ (F5). 눌러서 펼치면 faq_open으로 센다 -->
+<section class="sec faq" data-section="faq">
+  <p class="overline">FAQ</p>
+  <h2 class="h2">자주 묻는 질문</h2>
+  <details class="qa"><summary aria-label="아이 위치를 계속 추적하나요?"><span class="q" aria-hidden="true">Q</span><span class="t">아이 위치를 계속 추적하나요?</span></summary>
+    <p class="body-s">아니요. 아이 옷의 태그가 선생님 곁에 있는지만 확인해요. 신호가 끊기면 그 시각 선생님 휴대폰 위치만 기록해요.</p></details>
+  <details class="qa"><summary aria-label="휴대폰을 계속 봐야 하나요?"><span class="q" aria-hidden="true">Q</span><span class="t">휴대폰을 계속 봐야 하나요?</span></summary>
+    <p class="body-s">아니요. 확인이 필요할 때만 소리 · 진동 · 잠금화면 알림으로 알려요.</p></details>
+  <details class="qa"><summary aria-label="따로 장비가 더 필요한가요?"><span class="q" aria-hidden="true">Q</span><span class="t">따로 장비가 더 필요한가요?</span></summary>
+    <p class="body-s">아니요. 아이 팔찌와 선생님 휴대폰만 있으면 돼요.</p></details>
+  <details class="qa"><summary aria-label="누가 만들었나요?"><span class="q" aria-hidden="true">Q</span><span class="t">누가 만들었나요?</span></summary>
+    <p class="body-s">서울대학교 재학생 4명이 현장 선생님 인터뷰를 바탕으로 만들고 있어요.</p></details>
+  <details class="qa"><summary aria-label="언제 출시되나요?"><span class="q" aria-hidden="true">Q</span><span class="t">언제 출시되나요?</span></summary>
+    <p class="body-s">지금 시범 운영을 준비하고 있어요. 얼리버드로 신청하시면 출시 소식을 가장 먼저 알려 드려요.</p></details>
+</section>
+
+<!-- 11 Footer (F9) -->
+<footer class="footer" data-section="end">
+  <p class="flogo"><img src="assets/odi-avatar.png" alt="" loading="lazy">오디</p>
+  <p class="body-s">현장체험학습 아동 안전관리 서비스</p>
+  <p class="snu inv"><b>SNU</b><span>서울대 재학생 4명이 만든 팀</span></p>
+  <p class="caption">문의 · <a href="mailto:eun040928@gmail.com" data-cta="contact_email" id="contact-email">eun040928@gmail.com</a></p>
+  <div class="privacy" id="privacy">
+    <b>개인정보 수집·이용 안내</b>
+    <ul>
+      <li>받는 정보: 이름, 기관명, 연락처(전화 또는 이메일)</li>
+      <li>쓰는 곳: 시범 운영 안내와 상담 연락</li>
+      <li>보관: 2027년 2월 28일까지 보관한 뒤 지웁니다. 요청하면 바로 지웁니다.</li>
+      <li>동의하지 않아도 되지만, 그러면 신청을 받을 수 없어요.</li>
+    </ul>
+    <b>방문 통계</b> 이 페이지는 Google Analytics로 방문과 버튼 클릭 수를 셉니다. 이름·연락처는 보내지 않습니다. 원하지 않으면 <a href="?odi_optout=1" data-cta="optout">측정 끄기</a>.
+  </div>
+  <p class="caption">© 2026 ODI</p>
+</footer>
+</div>
+
+<!-- Sticky CTA (F11). ?src=fax 면 상담 버튼이 보인다 -->
+<div class="sticky" data-place="sticky">
+  <img src="assets/odi-avatar.png" alt="">
+  <button type="button" class="btn btn-primary btn-eb" data-cta="earlybird" data-open="earlybird">얼리버드 신청하기</button>
+  <button type="button" class="btn btn-primary btn-consult" data-cta="consult" data-open="consult">기관 도입 상담 받기</button>
+</div>
+
+<!-- 신청 창. 입력값은 측정(GA)으로 보내지 않는다 -->
+<dialog class="apply" id="apply" aria-labelledby="apply-title">
+  <button type="button" class="close" aria-label="닫기" data-close>×</button>
+  <form data-form="earlybird" method="dialog" novalidate>
+    <h2 id="apply-title">얼리버드 신청하기</h2>
+    <p class="msg" id="apply-lead">시범 운영 소식과 얼리버드 가격을 가장 먼저 알려 드려요.</p>
+    <label>이름<input type="text" name="name" autocomplete="name" required></label>
+    <label>기관명<input type="text" name="org" autocomplete="organization" required></label>
+    <label>연락처 (전화 또는 이메일)<input type="text" name="contact" inputmode="email" autocomplete="email" required></label>
+    <div class="privacy">
+      <b>개인정보 수집·이용 안내</b>
+      <ul>
+        <li>받는 정보: 이름, 기관명, 연락처(전화 또는 이메일)</li>
+        <li>쓰는 곳: 시범 운영 안내와 상담 연락</li>
+        <li>보관: 2027년 2월 28일까지 보관한 뒤 지웁니다. 요청하면 바로 지웁니다.</li>
+        <li>동의하지 않아도 되지만, 그러면 신청을 받을 수 없어요.</li>
+      </ul>
+    </div>
+    <label class="agree"><input type="checkbox" name="agree" required>위 개인정보 수집·이용에 동의해요</label>
+    <p class="msg" id="apply-err" role="alert" hidden></p>
+    <button type="submit" class="btn btn-primary" id="apply-submit" data-cta="apply_submit">신청하기</button>
+  </form>
+  <div class="done" hidden>
+    <h2>신청을 받았어요</h2>
+    <p class="msg" id="apply-done-msg"></p>
+    <button type="button" class="btn btn-secondary" data-close>닫기</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  // 신청서는 ../odi-form.js가 구글 폼으로 보낸다. 연결 전이면 아무 데도 보내지 않고 "아직 연결 전"이라고 솔직하게 보여 준다.
+
+  var dlg = document.getElementById('apply');
+  var form = dlg.querySelector('form');
+  var done = dlg.querySelector('.done');
+  var TEXT = {
+    earlybird: { title: '얼리버드 신청하기', lead: '시범 운영 소식과 얼리버드 가격을 가장 먼저 알려 드려요.', submit: '신청하기' },
+    consult: { title: '기관 도입 상담 받기', lead: '남겨 주신 연락처로 팀원이 직접 연락드려요.', submit: '상담 신청하기' }
+  };
+
+  function open(kind, opener) {
+    var t = TEXT[kind] || TEXT.earlybird;
+    form.setAttribute('data-form', kind);
+    // 측정용: 신청 창 안의 입력·제출은 창을 연 버튼의 구획(hero, earlybird, sticky)으로 센다
+    var at = opener && opener.closest('[data-place],[data-section]');
+    dlg.setAttribute('data-place', at ? (at.getAttribute('data-place') || at.getAttribute('data-section')) : 'apply');
+    document.getElementById('apply-title').textContent = t.title;
+    document.getElementById('apply-lead').textContent = t.lead;
+    document.getElementById('apply-submit').textContent = t.submit;
+    form.hidden = false; done.hidden = true;
+    document.getElementById('apply-err').hidden = true;
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+  }
+  function close() { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-open]');
+    if (b) { open(b.getAttribute('data-open'), b); return; }
+    if (e.target.closest('[data-close]')) close();
+  });
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var err = document.getElementById('apply-err');
+    if (!form.checkValidity()) {
+      err.textContent = form.agree.checked ? '이름, 기관명, 연락처를 모두 적어 주세요.' : '개인정보 수집·이용에 동의해야 신청할 수 있어요.';
+      err.hidden = false;
+      return;
+    }
+    var msg = document.getElementById('apply-done-msg');
+    var kind = form.getAttribute('data-form');
+    if (!(window.ODI_FORM && ODI_FORM.ready)) {
+      done.querySelector('h2').textContent = '아직 신청을 받을 준비 중이에요';
+      msg.textContent = '신청서를 받는 곳이 아직 연결되지 않아 입력하신 내용은 저장되지 않았어요. 아래 문의 이메일로 알려 주세요.';
+      form.hidden = true; done.hidden = false;
+      return;
+    }
+    ODI_FORM.send({ name: form.name.value, org: form.org.value, contact: form.contact.value, kind: kind, page: 'fieldtrip' }).then(function () {
+      done.querySelector('h2').textContent = '신청을 받았어요';
+      msg.textContent = kind === 'consult' ? '남겨 주신 연락처로 곧 연락드릴게요.' : '시범 운영 소식이 생기면 가장 먼저 알려 드릴게요. 신청만으로는 결제되지 않아요.';
+      form.reset(); form.hidden = true; done.hidden = false;
+    }).catch(function () {
+      err.textContent = '보내지 못했어요. 잠시 뒤 다시 시도하거나 문의 이메일로 알려 주세요.';
+      err.hidden = false;
+    });
+  });
+})();
+</script>
+<script src="../odi-form.js"></script>
+<script>window.ODI_TRACK = { page: 'fieldtrip' }</script>
+<script src="../odi-track.js" defer></script>
+</body>
+</html>

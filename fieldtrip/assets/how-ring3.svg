@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="21.6602" height="21.6602" viewBox="0 0 21.6602 21.6602" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="ring" clip-path="url(#clip0_0_290)">
+<path id="Vector" d="M20.7184 10.8301C20.7184 16.2913 16.2913 20.7184 10.8301 20.7184C5.36891 20.7184 0.941748 16.2913 0.941748 10.8301C0.941748 5.36891 5.36891 0.941748 10.8301 0.941748C16.2913 0.941748 20.7184 5.36891 20.7184 10.8301Z" stroke-width="1.8835" stroke="#ECE6F7"/>
+<path id="Vector_2" d="M10.8301 0.941748C8.74195 0.941845 6.70743 1.60298 5.01811 2.83042C3.3288 4.05785 2.07141 5.78856 1.42615 7.77451C0.780897 9.76047 0.780895 11.8997 1.42615 13.8857C2.0714 15.8716 3.32879 17.6023 5.0181 18.8298" stroke-width="1.8835" stroke-linecap="round" stroke="#FF9A3C"/>
+</g>
+<defs>
+<clipPath id="clip0_0_290">
+<rect width="21.6602" height="21.6602" fill="white"/>
+</clipPath>
+</defs>
+</svg>
