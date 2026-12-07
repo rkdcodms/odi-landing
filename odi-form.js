@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  var PREFILL = ''; // ← 여기에 미리 채워진 링크 붙여 넣기 (https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…)
+  var PREFILL = 'https://docs.google.com/forms/d/e/1FAIpQLSfJCHJERJPQVHlLRotOA4R8ZRd7wKdL5M84avx8dudZIu-f5A/viewform?usp=pp_url&entry.507855755=name&entry.594247030=org&entry.707229995=contact&entry.1755419054=kind&entry.1028048308=page'; // ← 여기에 미리 채워진 링크 붙여 넣기 (https://docs.google.com/forms/d/e/…/viewform?usp=pp_url&entry.…)
 
   var ORDER = ['name', 'org', 'contact', 'kind', 'page'];
   var ALIAS = {
